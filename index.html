@@ -1,0 +1,2372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AorticPhlex — Aortic Valve Repair, Standardized</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<style>
+/* ── Reset & Base ─────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:   #0a1628;
+  --navy2:  #0f1e38;
+  --navy3:  #162447;
+  --blue:   #2f6bf6;
+  --blue2:  #5588f8;
+  --coral:  #f25c4a;
+  --coral2: #f47d6e;
+  --white:  #f0f4ff;
+  --muted:  #8899bb;
+  --rule:   rgba(47, 107, 246, 0.18);
+  --mono:   'Geist Mono', monospace;
+  --sans:   'Geist', sans-serif;
+  --display:'Space Grotesk', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Typography ───────────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.15; }
+
+.label {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.rule {
+  border: none;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* ── Layout ───────────────────────────────────────────────────── */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+section {
+  padding: 6rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* ── Nav ──────────────────────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10, 22, 40, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-wordmark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--white);
+  letter-spacing: 0.02em;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--blue);
+  padding: 0.5rem 1.2rem;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.nav-cta:hover { background: var(--blue2); }
+
+/* ── Hero ─────────────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 5rem;
+  border-top: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.hero-bg-radial {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 70% at 70% 50%, rgba(47,107,246,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 1.5rem;
+}
+
+.hero-kicker::before {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 1px;
+  background: var(--coral);
+}
+
+h1.hero-headline {
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+h1.hero-headline em {
+  font-style: normal;
+  color: var(--blue);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 480px;
+  margin-bottom: 3rem;
+  line-height: 1.7;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.hero-stat {
+  padding: 1.4rem 1.2rem;
+  border-right: 1px solid var(--rule);
+  position: relative;
+}
+
+.hero-stat:last-child { border-right: none; }
+
+.hero-stat-value {
+  font-family: var(--display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--white);
+  display: block;
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.hero-stat-value.coral { color: var(--coral); }
+.hero-stat-value.blue  { color: var(--blue); }
+
+.hero-stat-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Hero SVG ring illustration */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-svg-wrap {
+  width: 460px;
+  height: 460px;
+  position: relative;
+}
+
+/* ── 3D Model Section ─────────────────────────────────────────── */
+#model-section {
+  padding: 5rem 0;
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy2) 50%, var(--navy) 100%);
+}
+
+.model-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.model-header h2 {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.model-header p {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+#model-canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  height: 480px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #0d1e3a 0%, var(--navy) 80%);
+}
+
+#model-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.model-annotations {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+  overflow: hidden;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.annotation {
+  background: var(--navy2);
+  padding: 1rem 1.2rem;
+}
+
+.annotation-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  display: inline-block;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+}
+
+.annotation-dot.coral { background: var(--coral); }
+
+.annotation-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.annotation-value {
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  color: var(--white);
+}
+
+/* ── Problem ──────────────────────────────────────────────────── */
+#problem .problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.section-eyebrow {
+  margin-bottom: 3rem;
+}
+
+.section-eyebrow h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  margin-top: 0.5rem;
+}
+
+.problem-body p {
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+  line-height: 1.75;
+}
+
+.problem-body strong { color: var(--white); }
+
+.problem-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.problem-stat-row {
+  background: var(--navy2);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.2rem 1.5rem;
+  gap: 1rem;
+}
+
+.psr-label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex: 1;
+}
+
+.psr-value {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+.psr-value.blue { color: var(--blue); }
+.psr-value.white { color: var(--white); }
+
+.gap-callout {
+  background: linear-gradient(135deg, rgba(242,92,74,0.08), rgba(47,107,246,0.06));
+  border: 1px solid rgba(242,92,74,0.25);
+  border-radius: 4px;
+  padding: 1.8rem;
+  margin-top: 1.5rem;
+}
+
+.gap-callout-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--coral);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.gap-callout p {
+  color: var(--white) !important;
+  font-size: 0.95rem;
+  margin-bottom: 0 !important;
+}
+
+/* ── Solution ─────────────────────────────────────────────────── */
+#solution .solution-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.solution-desc {
+  color: var(--muted);
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+.solution-desc strong { color: var(--white); }
+
+.pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.pillar {
+  background: var(--navy2);
+  padding: 1.6rem;
+}
+
+.pillar-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.pillar h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.pillar p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.device-specs {
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 1.5rem;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.spec-row:last-child { border-bottom: none; }
+
+.spec-key {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.spec-val {
+  font-size: 0.85rem;
+  color: var(--white);
+  text-align: right;
+}
+
+/* ── Economics ────────────────────────────────────────────────── */
+#economics table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  font-size: 0.9rem;
+}
+
+#economics thead th {
+  background: var(--navy3);
+  padding: 1rem 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+#economics thead th:not(:first-child) { text-align: right; }
+
+#economics tbody td {
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+}
+
+#economics tbody td:not(:first-child) {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+}
+
+#economics tbody tr:last-child td { border-bottom: none; }
+
+#economics tbody tr.highlight td {
+  background: rgba(47,107,246,0.06);
+  color: var(--white);
+  font-weight: 500;
+}
+
+#economics tbody tr.highlight td:first-child { color: var(--blue); }
+
+.savings-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.savings-card {
+  background: var(--navy2);
+  padding: 2rem 1.5rem;
+  text-align: center;
+}
+
+.savings-card .sc-value {
+  font-family: var(--display);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--coral);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.savings-card .sc-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ── Market ───────────────────────────────────────────────────── */
+#market .market-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.funnel-row {
+  background: var(--navy2);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.4rem 1.5rem;
+  position: relative;
+}
+
+.funnel-bar-bg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(47,107,246,0.07);
+  transition: width 1.2s ease;
+}
+
+.funnel-label {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+  width: 60px;
+  flex-shrink: 0;
+}
+
+.funnel-desc {
+  font-size: 0.85rem;
+  color: var(--white);
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.funnel-value {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+.funnel-value.blue  { color: var(--blue); }
+.funnel-value.coral { color: var(--coral); }
+
+.geo-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.geo-table th {
+  background: var(--navy3);
+  padding: 0.8rem 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.geo-table td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+
+.geo-table tr:last-child td { border-bottom: none; }
+
+.geo-table td:not(:first-child) {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+.geo-table td:first-child { color: var(--white); }
+
+/* ── Competitive ──────────────────────────────────────────────── */
+#competitive table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#competitive thead th {
+  background: var(--navy3);
+  padding: 1rem 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+#competitive tbody td {
+  padding: 1rem 1.4rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.88rem;
+  color: var(--muted);
+  vertical-align: top;
+}
+
+#competitive tbody tr:last-child td { border-bottom: none; }
+
+#competitive tbody tr.phlex td {
+  background: rgba(47,107,246,0.05);
+  color: var(--white);
+}
+
+#competitive tbody tr.phlex td:first-child {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.check { color: #4ade80; }
+.cross { color: var(--coral); }
+.dash  { color: var(--muted); }
+
+/* ── Business Model ───────────────────────────────────────────── */
+#business .biz-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.revenue-streams {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.revenue-stream {
+  background: var(--navy2);
+  padding: 1.5rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.rs-num {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--blue);
+  letter-spacing: 0.1em;
+  width: 28px;
+  flex-shrink: 0;
+  padding-top: 0.15rem;
+}
+
+.rs-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.rs-desc {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.milestones-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.milestones-table th {
+  background: var(--navy3);
+  padding: 0.8rem 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+
+.milestones-table td {
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.85rem;
+}
+
+.milestones-table tr:last-child td { border-bottom: none; }
+
+.milestones-table td:first-child {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--blue);
+  white-space: nowrap;
+}
+
+.milestones-table td:last-child {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--coral);
+  text-align: right;
+}
+
+/* ── Regulatory ───────────────────────────────────────────────── */
+#regulatory .timeline {
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--rule);
+}
+
+.timeline-event {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+
+.timeline-event:last-child { margin-bottom: 0; }
+
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid var(--blue);
+}
+
+.timeline-dot.coral {
+  border-color: var(--coral);
+  background: rgba(242,92,74,0.2);
+}
+
+.timeline-dot.done {
+  background: var(--blue);
+}
+
+.timeline-year {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-title {
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+}
+
+.timeline-desc {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.timeline-cost {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--coral);
+  margin-top: 0.4rem;
+}
+
+#regulatory .reg-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* ── Progress ─────────────────────────────────────────────────── */
+#progress .progress-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-card {
+  background: var(--navy2);
+  padding: 2rem 1.5rem;
+}
+
+.progress-card-label {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.progress-card h4 {
+  font-size: 0.95rem;
+  color: var(--white);
+  margin-bottom: 0.6rem;
+}
+
+.progress-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.progress-card .tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+  margin-top: 0.8rem;
+}
+
+.tag.blue   { background: rgba(47,107,246,0.12); color: var(--blue); }
+.tag.coral  { background: rgba(242,92,74,0.12);  color: var(--coral); }
+.tag.green  { background: rgba(74,222,128,0.1);  color: #4ade80; }
+
+/* ── Closing ──────────────────────────────────────────────────── */
+#closing {
+  text-align: center;
+}
+
+#closing h2 {
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  margin-bottom: 1.5rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#closing .closing-sub {
+  color: var(--muted);
+  max-width: 520px;
+  margin: 0 auto 3rem;
+  line-height: 1.75;
+}
+
+.impact-trio {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--rule);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.impact-block {
+  background: var(--navy2);
+  padding: 2.5rem 1.5rem;
+}
+
+.impact-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+
+.impact-block h4 {
+  font-size: 0.95rem;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+
+.impact-block p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.contact-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.contact-item {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-item span {
+  color: var(--blue);
+}
+
+/* ── Footer ───────────────────────────────────────────────────── */
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.footer-left {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.footer-disclaimer {
+  font-size: 0.72rem;
+  color: var(--muted);
+  max-width: 500px;
+  text-align: right;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-inner,
+  #problem .problem-grid,
+  #solution .solution-grid,
+  #market .market-grid,
+  #business .biz-grid,
+  #regulatory .reg-grid { grid-template-columns: 1fr; }
+
+  .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+
+  .hero-svg-wrap { width: 300px; height: 300px; }
+
+  #model-canvas-wrap { height: 340px; }
+
+  .model-annotations { grid-template-columns: 1fr 1fr; }
+
+  .savings-cards { grid-template-columns: 1fr; }
+
+  #progress .progress-grid { grid-template-columns: 1fr; }
+
+  .impact-trio { grid-template-columns: 1fr; }
+
+  .nav-links { display: none; }
+}
+
+@media (max-width: 600px) {
+  .hero-stats { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: 1fr; }
+  footer { flex-direction: column; align-items: flex-start; }
+  .footer-disclaimer { text-align: left; }
+}
+
+/* ── Reduced motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ── Animations ───────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50%       { transform: scale(1.4); opacity: 0.7; }
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.fade-up:nth-child(1) { animation-delay: 0.1s; }
+.fade-up:nth-child(2) { animation-delay: 0.22s; }
+.fade-up:nth-child(3) { animation-delay: 0.34s; }
+.fade-up:nth-child(4) { animation-delay: 0.46s; }
+
+/* ── Hero Ring SVG Animations ─────────────────────────────────── */
+@keyframes ring-pulse {
+  0%,100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
+@keyframes dash-march {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes glow-rotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+</style>
+</head>
+<body>
+
+<!-- ── Nav ──────────────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <svg class="logo-mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="12" stroke="#2f6bf6" stroke-width="2.5" stroke-dasharray="60 8" stroke-dashoffset="-3" stroke-linecap="round"/>
+      <circle cx="25.5" cy="10" r="3" fill="#f25c4a"/>
+    </svg>
+    <span class="nav-wordmark">AorticPhlex</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#solution">Device</a></li>
+    <li><a href="#economics">Economics</a></li>
+    <li><a href="#market">Market</a></li>
+    <li><a href="#regulatory">Pathway</a></li>
+  </ul>
+  <a href="#closing" class="nav-cta">Investor Inquiry</a>
+</nav>
+
+<!-- ── Hero ─────────────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-bg-radial"></div>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-kicker fade-up">AorticPhlex ApS — Copenhagen, Denmark</div>
+      <h1 class="hero-headline fade-up">
+        Aortic Valve Repair,<br><em>Standardized</em><br>for the First Time
+      </h1>
+      <p class="hero-sub fade-up">
+        The world's first dedicated expansible aortic annuloplasty ring — enabling reproducible native valve repair for severe aortic regurgitation. A $30,000 surgical burden reduced to an $8,000 solution.
+      </p>
+      <div class="hero-stats fade-up">
+        <div class="hero-stat">
+          <span class="hero-stat-value coral">40M</span>
+          <span class="hero-stat-label">Patients globally<br>with severe AR</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value blue">$85k</span>
+          <span class="hero-stat-label">Savings per patient<br>vs. SAVR</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-value">50×</span>
+          <span class="hero-stat-label">Projected investor<br>return (10yr)</span>
+        </div>
+      </div>
+    </div>
+    <!-- Hero SVG Illustration -->
+    <div class="hero-visual">
+      <div class="hero-svg-wrap">
+        <svg viewBox="0 0 460 460" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;">
+          <defs>
+            <radialGradient id="ringGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2f6bf6" stop-opacity="0.12"/>
+              <stop offset="100%" stop-color="#2f6bf6" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="ringBody" cx="30%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#c8d8f0"/>
+              <stop offset="60%" stop-color="#8aabda"/>
+              <stop offset="100%" stop-color="#2f5090"/>
+            </radialGradient>
+            <radialGradient id="ringBodyInner" cx="30%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#d4e4f7"/>
+              <stop offset="100%" stop-color="#6090c0"/>
+            </radialGradient>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="6" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <filter id="ringGlowF">
+              <feGaussianBlur stdDeviation="10" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+            <clipPath id="ringClip">
+              <circle cx="230" cy="230" r="200"/>
+            </clipPath>
+          </defs>
+
+          <!-- Background glow -->
+          <circle cx="230" cy="230" r="180" fill="url(#ringGlow)" opacity="0.8" style="animation: ring-pulse 3s ease-in-out infinite;"/>
+
+          <!-- Outer ring track glow -->
+          <circle cx="230" cy="230" r="150" stroke="#2f6bf6" stroke-width="1" stroke-dasharray="4 8" opacity="0.2" style="animation: dash-march 8s linear infinite;"/>
+
+          <!-- === AORTIC ANNULOPLASTY RING === -->
+          <!-- C-shape ring body — large open arc (~300 degrees) -->
+          <!-- Outer ring -->
+          <path d="M 370 160 A 150 150 0 1 1 370 300"
+                stroke="url(#ringBody)" stroke-width="38" fill="none"
+                stroke-linecap="round"
+                style="filter: drop-shadow(0 4px 24px rgba(47,107,246,0.35));"/>
+          <!-- Inner ring highlight -->
+          <path d="M 370 160 A 150 150 0 1 1 370 300"
+                stroke="url(#ringBodyInner)" stroke-width="22" fill="none"
+                stroke-linecap="round" opacity="0.5"/>
+          <!-- Ring surface texture lines -->
+          <path d="M 369 170 A 148 148 0 1 1 369 290"
+                stroke="rgba(255,255,255,0.12)" stroke-width="1.5" fill="none" stroke-dasharray="6 12"/>
+
+          <!-- === SUTURE ANCHOR POINTS === -->
+          <!-- 12 evenly spaced suture points around the ring (excluding gap area) -->
+          <!-- Points at: 210°, 240°, 270°, 300°, 330°, 0°, 30°, 60°, 90°, 120°, 150°, 180° offset from gap -->
+          <g id="suture-anchors">
+            <!-- Calculate positions at r=150 from center 230,230 -->
+            <!-- Suture at ~200° --> <circle cx="89"  cy="178" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~230° --> <circle cx="85"  cy="232" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~260° --> <circle cx="104" cy="283" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~290° --> <circle cx="145" cy="323" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~320° --> <circle cx="198" cy="347" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~350° --> <circle cx="253" cy="352" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~20°  --> <circle cx="305" cy="337" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~50°  --> <circle cx="345" cy="305" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~80°  --> <circle cx="368" cy="260" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~100° --> <circle cx="370" cy="207" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~130° --> <circle cx="347" cy="160" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~160° --> <circle cx="305" cy="126" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~190° --> <circle cx="248" cy="110" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+            <!-- Suture at ~210° --> <circle cx="166" cy="112" r="5" fill="var(--navy)" stroke="#a0c8e8" stroke-width="2"/>
+          </g>
+
+          <!-- === SUTURE TAILS (thread lines) === -->
+          <g stroke="#7aace0" stroke-width="1" opacity="0.5" stroke-dasharray="3 4">
+            <line x1="89"  y1="178" x2="75"  y2="158"/>
+            <line x1="85"  y1="232" x2="68"  y2="232"/>
+            <line x1="104" y1="283" x2="88"  y2="296"/>
+            <line x1="145" y1="323" x2="132" y2="338"/>
+            <line x1="198" y1="347" x2="190" y2="364"/>
+            <line x1="253" y1="352" x2="248" y2="370"/>
+            <line x1="305" y1="337" x2="316" y2="353"/>
+            <line x1="345" y1="305" x2="358" y2="316"/>
+            <line x1="368" y1="260" x2="385" y2="265"/>
+            <line x1="370" y1="207" x2="388" y2="202"/>
+            <line x1="347" y1="160" x2="358" y2="146"/>
+            <line x1="305" y1="126" x2="310" y2="110"/>
+            <line x1="248" y1="110" x2="246" y2="93"/>
+            <line x1="166" y1="112" x2="158" y2="96"/>
+          </g>
+
+          <!-- === CORAL ACCENT at open gap === -->
+          <g style="animation: ring-pulse 2s ease-in-out infinite;">
+            <!-- Gap indicator arc -->
+            <path d="M 370 290 A 150 150 0 0 1 370 160" stroke="var(--coral)" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <!-- Coral dot at gap center -->
+            <circle cx="385" cy="230" r="12" fill="var(--coral)" style="filter: drop-shadow(0 0 8px rgba(242,92,74,0.8));"/>
+            <circle cx="385" cy="230" r="6" fill="#fff" opacity="0.8"/>
+            <!-- Gap bracket labels -->
+            <line x1="375" y1="155" x2="400" y2="130" stroke="var(--coral)" stroke-width="1" opacity="0.5"/>
+            <line x1="375" y1="305" x2="400" y2="330" stroke="var(--coral)" stroke-width="1" opacity="0.5"/>
+          </g>
+
+          <!-- === LEAFLET ANATOMY inside ring === -->
+          <g opacity="0.65">
+            <!-- Three aortic valve leaflets — stylized -->
+            <!-- Left coronary cusp -->
+            <path d="M 230 230 Q 180 195 155 230 Q 180 265 230 230 Z" fill="rgba(160,200,240,0.15)" stroke="#6090c0" stroke-width="1.2"/>
+            <!-- Right coronary cusp -->
+            <path d="M 230 230 Q 280 195 305 230 Q 280 265 230 230 Z" fill="rgba(160,200,240,0.15)" stroke="#6090c0" stroke-width="1.2"/>
+            <!-- Non-coronary cusp -->
+            <path d="M 230 230 Q 205 275 230 300 Q 255 275 230 230 Z" fill="rgba(160,200,240,0.15)" stroke="#6090c0" stroke-width="1.2"/>
+            <!-- Commissure lines -->
+            <line x1="230" y1="230" x2="175" y2="190" stroke="#7aace0" stroke-width="0.8" opacity="0.5"/>
+            <line x1="230" y1="230" x2="285" y2="190" stroke="#7aace0" stroke-width="0.8" opacity="0.5"/>
+            <line x1="230" y1="230" x2="230" y2="300" stroke="#7aace0" stroke-width="0.8" opacity="0.5"/>
+            <!-- Center coaptation point -->
+            <circle cx="230" cy="230" r="4" fill="#a0c8e8" opacity="0.8"/>
+          </g>
+
+          <!-- === ANNOTATION LABELS === -->
+          <g font-family="'Geist Mono', monospace" font-size="9" fill="var(--muted)" opacity="0.8">
+            <text x="42"  y="155">SUTURE ANCHOR</text>
+            <text x="390" y="228">OPEN GAP</text>
+            <text x="390" y="238">CORAL ACCENT</text>
+            <text x="155" y="320">RING BODY</text>
+            <text x="175" y="240">LEAFLET</text>
+            <text x="175" y="250">ANATOMY</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 3D Rotating Model ─────────────────────────────────────── -->
+<section id="model-section">
+  <div class="container">
+    <div class="model-header">
+      <span class="label">Device Architecture</span>
+      <h2>3D Device Model</h2>
+      <p>Interactive rotating model of the AorticPhlex aortic annuloplasty ring — open C-shape design with textile-reinforced medical-grade silicone</p>
+    </div>
+    <div id="model-canvas-wrap">
+      <canvas id="model-canvas"></canvas>
+    </div>
+    <div class="model-annotations">
+      <div class="annotation">
+        <span class="annotation-label"><span class="annotation-dot"></span>Material</span>
+        <span class="annotation-value">Medical-grade silicone<br>+ textile reinforcement</span>
+      </div>
+      <div class="annotation">
+        <span class="annotation-label"><span class="annotation-dot coral"></span>Open gap</span>
+        <span class="annotation-value">Expansible C-shape<br>accommodates growth</span>
+      </div>
+      <div class="annotation">
+        <span class="annotation-label"><span class="annotation-dot"></span>Anchor points</span>
+        <span class="annotation-value">14 equidistant<br>suture anchors</span>
+      </div>
+      <div class="annotation">
+        <span class="annotation-label"><span class="annotation-dot"></span>Compatibility</span>
+        <span class="annotation-value">Bicuspid &amp; tricuspid<br>valve anatomies</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Problem ──────────────────────────────────────────────────── -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <div class="section-eyebrow">
+          <span class="label">The Clinical Problem</span>
+          <h2>A Global Burden Without a Repair Solution</h2>
+        </div>
+        <div class="problem-body">
+          <p>
+            <strong>Severe aortic regurgitation (AR)</strong> affects an estimated 20–40 million people worldwide. With 1.6 million new diagnoses annually, it is one of the most common structural heart diseases — and among the most underserved.
+          </p>
+          <p>
+            Today's standard of care is valve <strong>replacement</strong>: surgical aortic valve replacement (SAVR) or transcatheter replacement (TAVR). Both are invasive, expensive, and carry lifelong consequences — structural valve decline, mandatory anticoagulation, and high reoperation risk.
+          </p>
+          <p>
+            Valve <strong>repair</strong> is clinically superior in every outcome metric. It preserves native tissue, eliminates anticoagulation, and dramatically reduces reoperation rates. Yet repair for aortic regurgitation has never been standardized. The reason: no dedicated annuloplasty device has ever existed for the aortic valve.
+          </p>
+          <div class="gap-callout">
+            <span class="gap-callout-label">The Missing Piece</span>
+            <p>The mitral annuloplasty ring, introduced in the 1990s, drove mitral valve repair rates from 45% to 90%+. No equivalent has existed for the aortic valve — until now.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="problem-stats">
+          <div class="problem-stat-row">
+            <span class="psr-label">Global prevalence — severe AR</span>
+            <span class="psr-value">20–40M</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">New diagnoses per year</span>
+            <span class="psr-value blue">1.6M</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">Ideal repair candidates, no solution</span>
+            <span class="psr-value">4–6M</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">SAVR device cost (current)</span>
+            <span class="psr-value white">$30–75k</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">20-year cost per SAVR patient</span>
+            <span class="psr-value white">$110k</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">Patients facing lifelong anticoagulation</span>
+            <span class="psr-value coral">All SAVR/TAVR</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">Dedicated aortic annuloplasty devices</span>
+            <span class="psr-value coral">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Solution ─────────────────────────────────────────────────── -->
+<section id="solution">
+  <div class="container">
+    <div class="solution-grid">
+      <div>
+        <div class="section-eyebrow">
+          <span class="label">The Device</span>
+          <h2>An Expansible Annuloplasty Ring for the Aortic Valve</h2>
+        </div>
+        <p class="solution-desc">
+          AorticPhlex is an <strong>implantable external aortic annuloplasty ring</strong> — an open-design, expansible ring that stabilizes the aortic annulus, restores leaflet coaptation, and prevents progressive dilation. Fabricated from <strong>medical-grade silicone with textile reinforcement</strong>, it is compatible with both bicuspid and tricuspid valve anatomies.
+        </p>
+        <p class="solution-desc">
+          Placed externally around the aortic root at the level of the annulus, AorticPhlex anchors with standard sutures — requiring no proprietary delivery system and fitting within existing surgical workflows. It is the anatomical equivalent of what the mitral annuloplasty ring is for mitral repair: a standardizing scaffold that makes reproducible outcomes possible.
+        </p>
+        <div class="device-specs">
+          <div class="spec-row">
+            <span class="spec-key">Architecture</span>
+            <span class="spec-val">Open C-shape, expansible</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Placement</span>
+            <span class="spec-val">External / sub-annular</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Material</span>
+            <span class="spec-val">Medical-grade silicone + textile</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Fixation</span>
+            <span class="spec-val">Standard suture anchors</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Valve compatibility</span>
+            <span class="spec-val">Bicuspid &amp; tricuspid (BAV / TAV)</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Price point</span>
+            <span class="spec-val">$5,000–$8,000 per unit</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">Four Design Pillars</span>
+        <div class="pillars">
+          <div class="pillar">
+            <span class="pillar-num">01 —</span>
+            <h4>Annular Stabilization</h4>
+            <p>Prevents progressive aortic annular dilation — the root cause of repair failure — by providing circumferential structural support at the level of the annulus.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">02 —</span>
+            <h4>Leaflet Coaptation</h4>
+            <p>Restores the geometric conditions necessary for the three aortic cusps to seal against each other, eliminating regurgitant flow through accurate positioning.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">03 —</span>
+            <h4>Expansible Design</h4>
+            <p>The open C-shape accommodates physiologic variation and cardiac motion without rigid constraint — critical for long-term durability in a dynamic structure.</p>
+          </div>
+          <div class="pillar">
+            <span class="pillar-num">04 —</span>
+            <h4>Surgical Reproducibility</h4>
+            <p>Integrates into existing open-heart surgical workflows. No proprietary tools, no specialized delivery systems — repair outcomes no longer depend on surgeon experience alone.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Economics ────────────────────────────────────────────────── -->
+<section id="economics">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Health Economics</span>
+      <h2>A Superior Clinical Outcome at One-Tenth the Cost</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Treatment</th>
+          <th>Device Cost</th>
+          <th>20-Year Total Cost</th>
+          <th>Anticoagulation</th>
+          <th>Native Valve Preserved</th>
+          <th>Reop. Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlight">
+          <td>AorticPhlex (Repair)</td>
+          <td>$5,000–$8,000</td>
+          <td>~$25,000</td>
+          <td>None</td>
+          <td>Yes</td>
+          <td>Minimal</td>
+        </tr>
+        <tr>
+          <td>SAVR (Mechanical/Tissue)</td>
+          <td>$30,000–$75,000</td>
+          <td>~$110,000</td>
+          <td>Lifelong (mechanical)</td>
+          <td>No</td>
+          <td>High (15–30%)</td>
+        </tr>
+        <tr>
+          <td>TAVR (Transcatheter)</td>
+          <td>$30,000–$50,000</td>
+          <td>~$80,000</td>
+          <td>Required</td>
+          <td>No</td>
+          <td>Moderate</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="savings-cards">
+      <div class="savings-card">
+        <span class="sc-value">$85,000</span>
+        <span class="sc-label">Per-patient savings<br>vs. SAVR</span>
+      </div>
+      <div class="savings-card">
+        <span class="sc-value">$55,000</span>
+        <span class="sc-label">Per-patient savings<br>vs. TAVR</span>
+      </div>
+      <div class="savings-card">
+        <span class="sc-value">$2–5B</span>
+        <span class="sc-label">Annual healthcare savings<br>at 25% global adoption</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Market ────────────────────────────────────────────────────── -->
+<section id="market">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Market Opportunity</span>
+      <h2>TAM / SAM / SOM</h2>
+    </div>
+    <div class="market-grid">
+      <div>
+        <div class="funnel">
+          <div class="funnel-row">
+            <div class="funnel-bar-bg" style="width: 100%;"></div>
+            <span class="funnel-label">TAM</span>
+            <span class="funnel-desc">Global severe AR population requiring intervention</span>
+            <span class="funnel-value blue">$8–15B</span>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-bar-bg" style="width: 55%;"></div>
+            <span class="funnel-label">SAM</span>
+            <span class="funnel-desc">Surgically addressable repair candidates (4–6M patients)</span>
+            <span class="funnel-value blue">$3–5B</span>
+          </div>
+          <div class="funnel-row">
+            <div class="funnel-bar-bg" style="width: 28%;"></div>
+            <span class="funnel-label">SOM</span>
+            <span class="funnel-desc">Initial markets: Europe + Scandinavia (CE Mark, Yr 1–5)</span>
+            <span class="funnel-value coral">$400–800M</span>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <span class="label">Revenue Trajectory</span>
+          <div class="problem-stats">
+            <div class="problem-stat-row">
+              <span class="psr-label">Year 5–6 revenue target</span>
+              <span class="psr-value blue">$100–200M</span>
+            </div>
+            <div class="problem-stat-row">
+              <span class="psr-label">Year 10 revenue target</span>
+              <span class="psr-value blue">~$750M</span>
+            </div>
+            <div class="problem-stat-row">
+              <span class="psr-label">Device ASP</span>
+              <span class="psr-value white">$5,000–$8,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">Geographic Breakdown</span>
+        <table class="geo-table">
+          <thead>
+            <tr>
+              <th>Region</th>
+              <th>AR Prevalence</th>
+              <th>Priority</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Scandinavia / Nordic</td>
+              <td>~80,000</td>
+              <td>Primary (FIH)</td>
+            </tr>
+            <tr>
+              <td>Western Europe</td>
+              <td>~3.5M</td>
+              <td>CE Mark target</td>
+            </tr>
+            <tr>
+              <td>North America</td>
+              <td>~5M</td>
+              <td>FDA (post-2032)</td>
+            </tr>
+            <tr>
+              <td>Asia-Pacific</td>
+              <td>~12M</td>
+              <td>Strategic / partner</td>
+            </tr>
+            <tr>
+              <td>Rest of World</td>
+              <td>~15M</td>
+              <td>Licensing / exit</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="gap-callout" style="margin-top:1.5rem;">
+          <span class="gap-callout-label">Comparable Exits</span>
+          <p>Cardium Therapeutics (acquired Medtronic, $300M+). Tendyne (acquired Abbott, $250M upfront). HVR (acquired Edwards, $2.3B). Structural heart has delivered consistent top-tier acquirer multiples.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Competitive ───────────────────────────────────────────────── -->
+<section id="competitive">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Competitive Landscape</span>
+      <h2>No Direct Competitor Exists</h2>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Company / Device</th>
+          <th>Mechanism</th>
+          <th>Device Cost</th>
+          <th>Native Valve Preserved</th>
+          <th>Anticoag. Required</th>
+          <th>Aortic Annuloplasty</th>
+          <th>Repair Rate</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="phlex">
+          <td>AorticPhlex</td>
+          <td>Expansible annuloplasty ring (external)</td>
+          <td>$5–8k</td>
+          <td><span class="check">Yes</span></td>
+          <td><span class="check">None</span></td>
+          <td><span class="check">Yes (first)</span></td>
+          <td>Target: 90%+</td>
+        </tr>
+        <tr>
+          <td>Edwards SAPIEN (TAVR)</td>
+          <td>Transcatheter replacement</td>
+          <td>$32–45k</td>
+          <td><span class="cross">No</span></td>
+          <td><span class="cross">Yes</span></td>
+          <td><span class="cross">No</span></td>
+          <td><span class="dash">N/A</span></td>
+        </tr>
+        <tr>
+          <td>Medtronic Evolut (TAVR)</td>
+          <td>Transcatheter replacement</td>
+          <td>$30–42k</td>
+          <td><span class="cross">No</span></td>
+          <td><span class="cross">Yes</span></td>
+          <td><span class="cross">No</span></td>
+          <td><span class="dash">N/A</span></td>
+        </tr>
+        <tr>
+          <td>Surgical SAVR (mechanical)</td>
+          <td>Open surgical replacement</td>
+          <td>$8–20k</td>
+          <td><span class="cross">No</span></td>
+          <td><span class="cross">Lifelong</span></td>
+          <td><span class="cross">No</span></td>
+          <td><span class="dash">N/A</span></td>
+        </tr>
+        <tr>
+          <td>Mitral annuloplasty rings<br><small style="color:var(--muted);font-size:0.75rem;">(Edwards, Medtronic — mitral only)</small></td>
+          <td>Mitral annuloplasty (ring)</td>
+          <td>$1–3k</td>
+          <td><span class="check">Yes (mitral)</span></td>
+          <td><span class="check">None</span></td>
+          <td><span class="cross">Not aortic</span></td>
+          <td>90%+ (mitral)</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:1.5rem; padding: 1.2rem 1.5rem; border: 1px solid var(--rule); border-radius: 4px; background: var(--navy2);">
+      <span class="label">Strategic Insight</span>
+      <p style="color:var(--muted); font-size:0.88rem; line-height:1.7;">AorticPhlex creates a new market category rather than competing in an existing one. The closest analogues are mitral annuloplasty rings — a $1.2B annual market established by Edwards and Medtronic — which is precisely the playbook AorticPhlex replicates for the aortic position.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Business Model ────────────────────────────────────────────── -->
+<section id="business">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Business Model</span>
+      <h2>Device Sales, Training Programs, and Strategic Exit</h2>
+    </div>
+    <div class="biz-grid">
+      <div>
+        <div class="revenue-streams">
+          <div class="revenue-stream">
+            <span class="rs-num">01 —</span>
+            <div>
+              <div class="rs-title">Device Sales</div>
+              <div class="rs-desc">Direct sales to cardiac surgery centers in CE-marked markets. $5,000–$8,000 ASP. High-margin consumable; no proprietary delivery system overhead. Target: 12,500–25,000 units/year by Year 5.</div>
+            </div>
+          </div>
+          <div class="revenue-stream">
+            <span class="rs-num">02 —</span>
+            <div>
+              <div class="rs-title">Surgical Training Programs</div>
+              <div class="rs-desc">Structured repair training for cardiac surgeons — modeled on mitral repair programs at referral centers. Premium fee per course, creates an ecosystem lock-in and accelerates adoption at scale.</div>
+            </div>
+          </div>
+          <div class="revenue-stream">
+            <span class="rs-num">03 —</span>
+            <div>
+              <div class="rs-title">Licensing &amp; Geographic Partnerships</div>
+              <div class="rs-desc">Regional licensing agreements for Asia-Pacific and emerging markets — upfront fees plus royalty streams. Reduces capital requirements for geographic expansion while accelerating global reach.</div>
+            </div>
+          </div>
+          <div class="revenue-stream">
+            <span class="rs-num">04 —</span>
+            <div>
+              <div class="rs-title">Strategic Exit / Acquisition</div>
+              <div class="rs-desc">Primary exit pathway: acquisition by Edwards Lifesciences, Medtronic, or Abbott — established structural heart acquirers with strong precedent. Target: post-CE Mark approval, 2030–2033.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">Revenue Milestones</span>
+        <table class="milestones-table">
+          <thead>
+            <tr>
+              <th>Year / Phase</th>
+              <th>Milestone</th>
+              <th>Revenue Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>2025–2026</td>
+              <td>Preclinical validation, FIH protocol</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>2027–2028</td>
+              <td>First-in-human trials (Rigshospitalet / Skåne)</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>2029</td>
+              <td>CE Mark submission + approval</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>2030</td>
+              <td>European commercial launch</td>
+              <td>$10–30M</td>
+            </tr>
+            <tr>
+              <td>2031–2032</td>
+              <td>Scale — 10 countries, FDA IDE filing</td>
+              <td>$50–100M</td>
+            </tr>
+            <tr>
+              <td>2033–2034</td>
+              <td>FDA clearance / strategic acquisition</td>
+              <td>$100–200M</td>
+            </tr>
+            <tr>
+              <td>Year 10 (2035+)</td>
+              <td>Global leadership — aortic repair standard</td>
+              <td>~$750M</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1.5rem; padding:1.4rem; border: 1px solid rgba(242,92,74,0.2); border-radius:4px; background: rgba(242,92,74,0.04);">
+          <span class="label" style="color:var(--coral);">Investor Returns</span>
+          <p style="color:var(--muted); font-size:0.88rem; line-height:1.7;">Projected 10× return in 5 years (acquisition scenario); 50× in 10 years (independent commercial scale). Comparable structural heart exits have delivered 8–25× multiples on invested capital.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Regulatory ────────────────────────────────────────────────── -->
+<section id="regulatory">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Regulatory Pathway</span>
+      <h2>CE Mark Primary — FDA Secondary</h2>
+    </div>
+    <div class="reg-grid">
+      <div>
+        <div class="timeline">
+          <div class="timeline-event">
+            <div class="timeline-dot done"></div>
+            <div class="timeline-year">2024–2025 · Complete</div>
+            <div class="timeline-title">Company Incorporation &amp; IP Filing</div>
+            <div class="timeline-desc">AorticPhlex ApS incorporated in Denmark. Initial IP filings completed. Preclinical design validation initiated.</div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot done"></div>
+            <div class="timeline-year">2025–2026 · In Progress</div>
+            <div class="timeline-title">Preclinical Studies &amp; FIH Protocol</div>
+            <div class="timeline-desc">Bench testing, mechanical fatigue, biocompatibility (ISO 10993). First-in-human protocol development with Rigshospitalet (Copenhagen) and Skåne University Hospital (Lund).</div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">2027–2028 · Planned</div>
+            <div class="timeline-title">First-in-Human Clinical Trials</div>
+            <div class="timeline-desc">Pilot cohort at two Nordic centers. Primary endpoints: annular stabilization, freedom from reintervention, leaflet coaptation at 12 months.</div>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot coral"></div>
+            <div class="timeline-year">2029 · CE Mark Target</div>
+            <div class="timeline-title">CE Mark Submission &amp; Approval</div>
+            <div class="timeline-desc">Full MDR (EU 2017/745) submission. Notified Body engagement. Estimated regulatory spend: €1.8–3.1M. European commercial launch follows approval.</div>
+            <span class="timeline-cost">€1.8–3.1M regulatory investment</span>
+          </div>
+          <div class="timeline-event">
+            <div class="timeline-dot"></div>
+            <div class="timeline-year">~2032 · Secondary</div>
+            <div class="timeline-title">FDA 510(k) / PMA Pathway</div>
+            <div class="timeline-desc">Post-CE Mark IDE filing for US pivotal trial. FDA clearance or approval targeted ~2032, enabled by CE Mark clinical dataset and US KOL engagement.</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <span class="label">Regulatory Strategy</span>
+        <div class="problem-stats" style="margin-bottom:1.5rem;">
+          <div class="problem-stat-row">
+            <span class="psr-label">Primary jurisdiction</span>
+            <span class="psr-value white" style="font-size:1rem;">EU MDR</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">Device classification</span>
+            <span class="psr-value white" style="font-size:1rem;">Class III</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">CE Mark target</span>
+            <span class="psr-value blue" style="font-size:1rem;">2029</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">Regulatory budget</span>
+            <span class="psr-value white" style="font-size:1rem;">€1.8–3.1M</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">US FDA pathway</span>
+            <span class="psr-value white" style="font-size:1rem;">PMA (post-CE)</span>
+          </div>
+          <div class="problem-stat-row">
+            <span class="psr-label">FDA target</span>
+            <span class="psr-value blue" style="font-size:1rem;">~2032</span>
+          </div>
+        </div>
+        <div class="gap-callout">
+          <span class="gap-callout-label">Clinical Site Engagement</span>
+          <p><strong>Rigshospitalet</strong>, Copenhagen (Denmark's national cardiac surgery center) and <strong>Skåne University Hospital</strong>, Lund (Sweden's leading cardiac center) — both identified as first-in-human trial sites.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Progress ──────────────────────────────────────────────────── -->
+<section id="progress">
+  <div class="container">
+    <div class="section-eyebrow">
+      <span class="label">Progress &amp; Milestones</span>
+      <h2>Foundation Built — Clinical Development Underway</h2>
+    </div>
+    <div class="progress-grid">
+      <div class="progress-card">
+        <span class="progress-card-label">Intellectual Property</span>
+        <h4>Core IP Filed</h4>
+        <p>Patent filings covering the open C-shape expansible annuloplasty architecture, suture anchor configuration, and material composition. IP strategy aligned with commercial exclusivity through CE Mark and beyond.</p>
+        <span class="tag green">Filed</span>
+      </div>
+      <div class="progress-card">
+        <span class="progress-card-label">Company Structure</span>
+        <h4>AorticPhlex ApS — Copenhagen</h4>
+        <p>Incorporated in Denmark. Lean founding team spanning cardiac surgery, medical device engineering, and regulatory affairs. Clinical advisory board engagement in progress with Nordic cardiac surgery KOLs.</p>
+        <span class="tag blue">Incorporated</span>
+      </div>
+      <div class="progress-card">
+        <span class="progress-card-label">Preclinical Work</span>
+        <h4>Bench &amp; Computational Validation</h4>
+        <p>Finite element analysis (FEA) of annular load distribution. Fatigue testing protocol under development per ISO 5840. Material biocompatibility profiling (ISO 10993) initiated.</p>
+        <span class="tag blue">In Progress</span>
+      </div>
+      <div class="progress-card">
+        <span class="progress-card-label">Clinical Sites</span>
+        <h4>Rigshospitalet + Skåne University</h4>
+        <p>Both sites identified and in early engagement for first-in-human trial hosting. Both are established cardiac surgery research centers with prior structural heart trial experience.</p>
+        <span class="tag coral">Engaged</span>
+      </div>
+      <div class="progress-card">
+        <span class="progress-card-label">Regulatory</span>
+        <h4>MDR Classification Confirmed</h4>
+        <p>Device classified as Class III under EU MDR 2017/745. Notified Body selection in progress. Technical documentation (TD) structure initiated following MDCG guidance.</p>
+        <span class="tag blue">In Progress</span>
+      </div>
+      <div class="progress-card">
+        <span class="progress-card-label">Fundraising</span>
+        <h4>Seed / Series A</h4>
+        <p>Pre-CE Mark financing round in preparation. Use of proceeds: preclinical completion, FIH trial execution, regulatory dossier development, and commercial team build-out for European launch.</p>
+        <span class="tag coral">Open</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Closing ───────────────────────────────────────────────────── -->
+<section id="closing">
+  <div class="container">
+    <span class="label" style="justify-content:center; display:block; text-align:center;">Mission</span>
+    <h2>Making Aortic Valve Repair the Standard of Care</h2>
+    <p class="closing-sub">
+      For decades, surgeons have known that repair is superior to replacement. AorticPhlex gives them the tool to make that knowledge reproducible — at scale, globally, for every patient who deserves a native valve.
+    </p>
+    <div class="impact-trio">
+      <div class="impact-block">
+        <span class="impact-icon">◎</span>
+        <h4>For Patients</h4>
+        <p>Native valve preservation. No lifelong anticoagulation. Dramatically lower reoperation risk. A normal life after cardiac surgery.</p>
+      </div>
+      <div class="impact-block">
+        <span class="impact-icon">◎</span>
+        <h4>For Healthcare Systems</h4>
+        <p>$85,000 saved per patient vs. SAVR. At 25% adoption: $2–5 billion in annual global healthcare savings. A device that costs less and delivers more.</p>
+      </div>
+      <div class="impact-block">
+        <span class="impact-icon">◎</span>
+        <h4>For Investors</h4>
+        <p>A new market category in structural heart — no direct competitor. CE Mark 2029. FDA ~2032. 10× projected return in 5 years. Comparable exits: Edwards HVR ($2.3B), Abbott Tendyne ($250M+).</p>
+      </div>
+    </div>
+    <div class="contact-row">
+      <div class="contact-item">Company: <span>AorticPhlex ApS</span></div>
+      <div class="contact-item">Domicile: <span>Copenhagen, Denmark</span></div>
+      <div class="contact-item">Stage: <span>Pre-seed / Seed</span></div>
+      <div class="contact-item">CE Mark Target: <span>2029</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-left">
+    © 2025 AorticPhlex ApS — CVR-nr. Denmark &nbsp;·&nbsp;
+    <span style="color: var(--blue);">Confidential — Investor Materials</span>
+  </div>
+  <div class="footer-disclaimer">
+    This page contains forward-looking projections for investor information purposes. Clinical outcomes, regulatory timelines, and financial projections are estimates subject to material uncertainty.
+  </div>
+</footer>
+
+<!-- ── Three.js 3D Ring Model ─────────────────────────────────── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script>
+(function() {
+  const wrap = document.getElementById('model-canvas-wrap');
+  const canvas = document.getElementById('model-canvas');
+  if (!wrap || !canvas || typeof THREE === 'undefined') return;
+
+  // Scene setup
+  const scene = new THREE.Scene();
+  const W = wrap.clientWidth, H = wrap.clientHeight;
+  const camera = new THREE.PerspectiveCamera(42, W / H, 0.1, 100);
+  camera.position.set(0, 1.5, 5.5);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setSize(W, H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.2;
+
+  // Lighting
+  const ambient = new THREE.AmbientLight(0x223355, 1.2);
+  scene.add(ambient);
+
+  const keyLight = new THREE.DirectionalLight(0x6699ff, 2.5);
+  keyLight.position.set(3, 5, 4);
+  keyLight.castShadow = true;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0x2244aa, 1.0);
+  fillLight.position.set(-4, 2, -3);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffffff, 0.6);
+  rimLight.position.set(0, -3, -5);
+  scene.add(rimLight);
+
+  const coralPoint = new THREE.PointLight(0xf25c4a, 3.5, 6);
+  coralPoint.position.set(2.2, 0, 0);
+  scene.add(coralPoint);
+
+  // === MAIN RING BODY — C-shape partial torus ===
+  // Build using TubeGeometry along a partial arc
+  const GAP_ANGLE = Math.PI * 0.18; // ~32° gap
+  const RING_RADIUS = 1.6;
+  const TUBE_RADIUS = 0.22;
+
+  class PartialArc extends THREE.Curve {
+    constructor(r, startA, endA) {
+      super();
+      this.r = r;
+      this.startA = startA;
+      this.endA = endA;
+    }
+    getPoint(t) {
+      const a = this.startA + (this.endA - this.startA) * t;
+      return new THREE.Vector3(
+        Math.cos(a) * this.r,
+        0,
+        Math.sin(a) * this.r
+      );
+    }
+  }
+
+  const arcStart = Math.PI / 2 + GAP_ANGLE / 2;
+  const arcEnd   = Math.PI / 2 - GAP_ANGLE / 2 + Math.PI * 2;
+  const arc = new PartialArc(RING_RADIUS, arcStart, arcEnd);
+
+  const tubeGeo = new THREE.TubeGeometry(arc, 128, TUBE_RADIUS, 24, false);
+
+  // Silicone-like material — slightly translucent, satin finish
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: 0xb8cce4,
+    roughness: 0.35,
+    metalness: 0.08,
+    envMapIntensity: 0.5,
+  });
+
+  const ringMesh = new THREE.Mesh(tubeGeo, ringMat);
+  ringMesh.castShadow = true;
+  ringMesh.receiveShadow = true;
+  scene.add(ringMesh);
+
+  // === TEXTILE REINFORCEMENT PATTERN (thin ridge lines around ring) ===
+  const reinforceMat = new THREE.MeshStandardMaterial({
+    color: 0x7a9cc0,
+    roughness: 0.6,
+    metalness: 0.0,
+  });
+
+  for (let i = 0; i < 3; i++) {
+    const offset = (i - 1) * 0.06;
+    class OffsetArc extends THREE.Curve {
+      getPoint(t) {
+        const a = arcStart + (arcEnd - arcStart) * t;
+        return new THREE.Vector3(
+          Math.cos(a) * (RING_RADIUS + offset * 0.5),
+          offset,
+          Math.sin(a) * (RING_RADIUS + offset * 0.5)
+        );
+      }
+    }
+    const rArc = new OffsetArc();
+    const rGeo = new THREE.TubeGeometry(rArc, 128, 0.018, 6, false);
+    const rMesh = new THREE.Mesh(rGeo, reinforceMat);
+    scene.add(rMesh);
+  }
+
+  // === SUTURE ANCHOR POINTS ===
+  const sutureCount = 14;
+  const anchorMat = new THREE.MeshStandardMaterial({
+    color: 0xd0e4f8,
+    roughness: 0.2,
+    metalness: 0.4,
+  });
+  const threadMat = new THREE.MeshStandardMaterial({
+    color: 0x4a7ab8,
+    roughness: 0.8,
+  });
+
+  for (let i = 0; i < sutureCount; i++) {
+    const t = i / (sutureCount - 1);
+    const angle = arcStart + (arcEnd - arcStart) * t;
+    const x = Math.cos(angle) * RING_RADIUS;
+    const z = Math.sin(angle) * RING_RADIUS;
+
+    // Anchor bead
+    const beadGeo = new THREE.SphereGeometry(0.055, 10, 10);
+    const bead = new THREE.Mesh(beadGeo, anchorMat);
+    bead.position.set(x, TUBE_RADIUS * 0.9, z);
+    scene.add(bead);
+
+    // Thread tail
+    const tailDir = new THREE.Vector3(x, 0, z).normalize();
+    const tailStart = new THREE.Vector3(x, TUBE_RADIUS, z);
+    const tailEnd = tailStart.clone().addScaledVector(tailDir, 0.35);
+    tailEnd.y -= 0.25;
+    const tailPts = [tailStart, tailEnd];
+    const tailGeo = new THREE.TubeGeometry(
+      new THREE.CatmullRomCurve3(tailPts), 4, 0.012, 4, false
+    );
+    const tail = new THREE.Mesh(tailGeo, threadMat);
+    scene.add(tail);
+  }
+
+  // === CORAL ACCENT — gap indicator sphere + arc ===
+  const coralMat = new THREE.MeshStandardMaterial({
+    color: 0xf25c4a,
+    roughness: 0.25,
+    metalness: 0.1,
+    emissive: 0xf25c4a,
+    emissiveIntensity: 0.3,
+  });
+
+  const gapAngleMid = Math.PI / 2; // gap faces +X direction
+  const coralSphere = new THREE.Mesh(
+    new THREE.SphereGeometry(0.14, 20, 20),
+    coralMat
+  );
+  coralSphere.position.set(
+    Math.cos(gapAngleMid) * (RING_RADIUS),
+    0,
+    Math.sin(gapAngleMid) * (RING_RADIUS)
+  );
+  scene.add(coralSphere);
+
+  // Gap accent arc
+  class GapArc extends THREE.Curve {
+    getPoint(t) {
+      const a = (Math.PI / 2 - GAP_ANGLE / 2) + (GAP_ANGLE) * (1 - t);
+      return new THREE.Vector3(Math.cos(a) * RING_RADIUS, 0, Math.sin(a) * RING_RADIUS);
+    }
+  }
+  const gapArcGeo = new THREE.TubeGeometry(new GapArc(), 16, 0.04, 8, false);
+  const gapArcMesh = new THREE.Mesh(gapArcGeo, coralMat);
+  scene.add(gapArcMesh);
+
+  // === LEAFLET ANATOMY — three translucent cusps ===
+  const leafletMat = new THREE.MeshStandardMaterial({
+    color: 0x8ab8e0,
+    roughness: 0.7,
+    metalness: 0,
+    transparent: true,
+    opacity: 0.35,
+    side: THREE.DoubleSide,
+  });
+
+  function makeLeaflet(rotY) {
+    // Simple leaf shape using a cone segment
+    const leafGeo = new THREE.ConeGeometry(0.85, 1.4, 3, 1, true,
+      -Math.PI / 3, Math.PI * 2 / 3);
+    const leaf = new THREE.Mesh(leafGeo, leafletMat);
+    leaf.rotation.y = rotY;
+    leaf.rotation.x = Math.PI / 6;
+    leaf.position.y = -0.5;
+    return leaf;
+  }
+
+  const leafletGroup = new THREE.Group();
+  leafletGroup.add(makeLeaflet(0));
+  leafletGroup.add(makeLeaflet(Math.PI * 2 / 3));
+  leafletGroup.add(makeLeaflet(Math.PI * 4 / 3));
+  scene.add(leafletGroup);
+
+  // === ENVIRONMENT: subtle grid plane ===
+  const gridHelper = new THREE.GridHelper(12, 24, 0x1a2d4a, 0x1a2d4a);
+  gridHelper.position.y = -2;
+  gridHelper.material.opacity = 0.4;
+  gridHelper.material.transparent = true;
+  scene.add(gridHelper);
+
+  // === MOUSE INTERACTION ===
+  let targetRotY = 0, targetRotX = 0;
+  let currentRotY = 0, currentRotX = 0;
+  let isDragging = false, lastX = 0, lastY = 0;
+  let autoRotate = true;
+
+  wrap.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    autoRotate = false;
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    setTimeout(() => { autoRotate = true; }, 2000);
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    targetRotY += (e.clientX - lastX) * 0.008;
+    targetRotX += (e.clientY - lastY) * 0.005;
+    targetRotX = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, targetRotX));
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+
+  // Touch support
+  wrap.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    autoRotate = false;
+    lastX = e.touches[0].clientX;
+    lastY = e.touches[0].clientY;
+  }, { passive: true });
+
+  wrap.addEventListener('touchend', () => {
+    isDragging = false;
+    setTimeout(() => { autoRotate = true; }, 2000);
+  });
+
+  wrap.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    targetRotY += (e.touches[0].clientX - lastX) * 0.008;
+    targetRotX += (e.touches[0].clientY - lastY) * 0.005;
+    targetRotX = Math.max(-Math.PI / 4, Math.min(Math.PI / 4, targetRotX));
+    lastX = e.touches[0].clientX;
+    lastY = e.touches[0].clientY;
+  }, { passive: true });
+
+  // Group all ring parts for unified rotation
+  const ringGroup = new THREE.Group();
+  // Move all ring objects into ringGroup
+  scene.children.filter(c => c !== ambient && c !== keyLight && c !== fillLight &&
+    c !== rimLight && c !== coralPoint && c !== gridHelper).forEach(c => {
+    scene.remove(c);
+    ringGroup.add(c);
+  });
+  scene.add(ringGroup);
+
+  // Initial tilt
+  ringGroup.rotation.x = 0.3;
+
+  // Resize handler
+  function onResize() {
+    const W2 = wrap.clientWidth, H2 = wrap.clientHeight;
+    camera.aspect = W2 / H2;
+    camera.updateProjectionMatrix();
+    renderer.setSize(W2, H2);
+  }
+  window.addEventListener('resize', onResize);
+
+  // Reduce motion check
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animation loop
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.016;
+
+    if (!prefersReducedMotion) {
+      if (autoRotate) {
+        targetRotY += 0.005;
+      }
+      // Smooth interpolation
+      currentRotY += (targetRotY - currentRotY) * 0.06;
+      currentRotX += (targetRotX - currentRotX) * 0.06;
+      ringGroup.rotation.y = currentRotY;
+      ringGroup.rotation.x = 0.3 + currentRotX;
+
+      // Coral glow pulse
+      coralPoint.intensity = 3.0 + Math.sin(t * 1.5) * 1.0;
+      coralSphere.material.emissiveIntensity = 0.2 + Math.sin(t * 1.5) * 0.15;
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+<!-- ── Scroll animations ───────────────────────────────────────── -->
+<script>
+(function() {
+  if (!('IntersectionObserver' in window)) return;
+
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll(
+    '.pillar, .problem-stat-row, .spec-row, .funnel-row, .progress-card, ' +
+    '.timeline-event, .revenue-stream, .savings-card, .impact-block, .annotation'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(16px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    obs.observe(el);
+  });
+
+  // Funnel bar animation
+  const funnelObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.funnel-bar-bg').forEach(bar => {
+          const w = bar.style.width;
+          bar.style.width = '0';
+          setTimeout(() => { bar.style.width = w; bar.style.transition = 'width 1.2s ease'; }, 200);
+        });
+        funnelObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  const funnel = document.querySelector('.funnel');
+  if (funnel) funnelObs.observe(funnel);
+})();
+</script>
+
+</body>
+</html>
